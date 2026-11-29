@@ -6,7 +6,6 @@
 		"poster": "/img/31.webp",
 		"audio": "/audio/rick.webm",
 		"title": "Päivi",
-		"playlist": "https://crates.app/playlist/vak-2026-steph-mJLly1iM4E9A",
 		"description": "The latest video entry from the VAK 2026 archive.",
 		"tags": ["VAK Video", "Latest", "2026"]
 	},
@@ -17,7 +16,6 @@
 		"poster": "/img/jakob.png",
 		"audio": "/audio/rick.webm",
 		"title": "Jakob",
-		"playlist": "https://crates.app/playlist/vak-2026-steph-mJLly1iM4E9A",
 		"description": "For the second to last episode of this year, I'm discussing Jazz and his previous musical phases with Jakob, the newest member of our band.",
 		"tags": ["Jazz", "Brad Mehldau", "Soul", "Something"]
 	},

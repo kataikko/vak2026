@@ -27,6 +27,7 @@
 					title={video.title}
 					description={video.description}
 					tags={video.tags}
+					playlist={video.playlist}
 				/>
 			{:else}
 				<Player

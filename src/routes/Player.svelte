@@ -20,6 +20,7 @@
 		poster,
 		title,
 		description,
+		playlist,
 		tags = []
 	}: {
 		source: string;
@@ -27,6 +28,7 @@
 		poster?: string;
 		title?: string;
 		description?: string;
+		playlist?: string;
 		tags?: string[];
 	} = $props();
 
@@ -398,9 +400,14 @@
 			<div
 				class="border-t-2 border-quartiary bg-secondary px-4 pt-3 pb-4 text-sm leading-relaxed text-quartiary"
 			>
-				{#if title}
-					<h1 class="mb-2 text-lg leading-tight font-bold">{title}</h1>
-				{/if}
+				<div class="flex justify-between">
+					{#if title}
+						<h1 class="mb-2 text-lg leading-tight font-bold">{title}</h1>
+					{/if}
+					{#if playlist}
+						<a href={playlist} class="hover:cursor-pointer hover:underline">Link to Playlist</a>
+					{/if}
+				</div>
 				{#if description}<p>{description}</p>{/if}
 				{#if tags.length}
 					<div class="mt-3 flex flex-wrap gap-1.5">
