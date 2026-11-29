@@ -1,24 +1,8 @@
 <script lang="ts">
 	import Door from "./Door.svelte";
-    import logo from '$lib/assets/logo.png';
     import videos from '$lib/videos.json';
 	import Header from "./Header.svelte";
-
-    function check_day(date: string | Date): boolean {
-        if (!import.meta.env.PROD) return true;
-
-        const today = new Date();
-        const todayKey = [today.getFullYear(), today.getMonth() + 1, today.getDate()]
-            .map((value, index) => index === 0 ? String(value) : String(value).padStart(2, '0'))
-            .join('-');
-        const dateKey = typeof date === 'string'
-            ? date.slice(0, 10)
-            : [date.getFullYear(), date.getMonth() + 1, date.getDate()]
-                .map((value, index) => index === 0 ? String(value) : String(value).padStart(2, '0'))
-                .join('-');
-
-        return dateKey <= todayKey;
-    }
+	import { check_day } from "$lib";
 
     function available_videos(): number {
         return videos.filter((video) => check_day(video.date)).length;

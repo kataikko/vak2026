@@ -3,7 +3,7 @@
 </script>
 
 <a href={`/archive/${day}`} class="group block min-w-0">
-	<article class="overflow-hidden border-2 border-quartiary bg-secondary shadow-xl">
+	<article class="overflow-hidden border-2 border-quartiary bg-secondary shadow-xl h-full">
 		<div class="relative grid aspect-video place-items-center overflow-hidden bg-gradient-to-br from-tertiary via-secondary to-primary">
 			<img src={img} alt="" class="absolute inset-0 size-full object-cover" />
 			<div class="absolute bottom-2 right-2 border-2 border-quartiary bg-primary px-2 py-1 font-mono text-xs font-bold text-secondary">

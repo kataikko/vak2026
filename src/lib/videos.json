@@ -6,6 +6,7 @@
 		"poster": "/img/31.webp",
 		"audio": "/audio/rick.webm",
 		"title": "Päivi",
+		"playlist": "https://crates.app/playlist/vak-2026-steph-mJLly1iM4E9A",
 		"description": "The latest video entry from the VAK 2026 archive.",
 		"tags": ["VAK Video", "Latest", "2026"]
 	},
@@ -13,21 +14,22 @@
 		"day": 22,
 		"date": "2026-12-22",
 		"source": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D",
-		"poster": "/img/22.webp",
+		"poster": "/img/jakob.png",
 		"audio": "/audio/rick.webm",
 		"title": "Jakob",
-		"description": "The latest video entry from the VAK 2026 archive.",
-		"tags": ["VAK Video", "Latest", "2026"]
+		"playlist": "https://crates.app/playlist/vak-2026-steph-mJLly1iM4E9A",
+		"description": "For the second to last episode of this year, I'm discussing Jazz and his previous musical phases with Jakob, the newest member of our band.",
+		"tags": ["Jazz", "Brad Mehldau", "Soul", "Something"]
 	},
 	{
 		"day": 15,
 		"date": "2026-12-15",
 		"source": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D",
-		"poster": "/img/15.webp",
+		"poster": "/img/steph.png",
 		"audio": "/audio/rick.webm",
 		"title": "Stephan",
 		"playlist": "https://crates.app/playlist/vak-2026-steph-mJLly1iM4E9A",
-		"description": "This episode, I'll talk with my good friend Steph about his musical upbringing",
+		"description": "This episode, I'll talk with my good friend and band co-founder Steph about his musical upbringing",
 		"tags": ["2010s", "Rock", "Alternative"]
 	},
 	{
@@ -38,7 +40,7 @@
 		"audio": "/audio/dirk.mp3",
 		"title": "Dirk",
 		"playlist": "https://crates.app/playlist/vak-2026-dirk-ASttvHQvrzjn",
-		"description": "Today, my dad and I talk about Country, Folk, and anything in between.",
+		"description": "Today, my dad and I talk about female Country, and Folk musicians, some trends and look back at some traditions in those genres",
 		"tags": ["Country", "Folk", "Gaelic Trad"]
 	},
 	{
