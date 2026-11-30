@@ -16,6 +16,7 @@
 		"poster": "/img/jakob.png",
 		"audio": "/audio/rick.webm",
 		"title": "Jakob",
+		"playlist": "https://crates.app/playlist/vak-2026-jakob-4ojIjZXBJvRs",
 		"description": "For the second to last episode of this year, I'm discussing Jazz and his previous musical phases with Jakob, the newest member of our band.",
 		"tags": ["Jazz", "Brad Mehldau", "Soul", "Something"]
 	},
@@ -25,8 +26,8 @@
 		"source": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D",
 		"poster": "/img/steph.png",
 		"audio": "/audio/rick.webm",
-		"title": "Stephan",
-		"playlist": "https://crates.app/playlist/vak-2026-steph-mJLly1iM4E9A",
+		"title": "Steph",
+		"playlist": "https://crates.app/playlist/vak-2026-steph-jdG4Yl6QxNOI",
 		"description": "This episode, I'll talk with my good friend and band co-founder Steph about his musical upbringing",
 		"tags": ["2010s", "Rock", "Alternative"]
 	},
@@ -48,7 +49,7 @@
 		"poster": "/img/vincent.png",
 		"audio": "/audio/vincent.mp3",
 		"title": "Vincent",
-		"playlist": "https://crates.app/playlist/vak-2026-vincent-Gfj3pVR3CBIK",
+		"playlist": "https://crates.app/playlist/vak-2026-vincent-C2L8gEPurXQU",
 		"description": "We start off this years advent calendar with an episode just with me.",
 		"tags": ["Ambient", "Botanica", "Hyperpop"]
 	}

@@ -4,7 +4,7 @@
 	import videos from '$lib/videos.json';
 	import { dummy_door, check_day } from '$lib';
 
-	let valid = $derived(check_day("2026-12-08"))
+	let valid = $derived(check_day('2026-12-08'));
 
 	const video = videos.find((entry) => entry.day === 8)!;
 </script>
