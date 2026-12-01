@@ -313,7 +313,7 @@
 							</media-time-slider>
 						{/if}
 						<span
-							class="shrink-0 font-mono text-xs text-quartiary tabular-nums collapse md:visible"
+							class="shrink-0 font-mono text-xs text-quartiary tabular-nums hidden md:block"
 							aria-label="Playback time"
 						>
 							{formatTime(currentTime)} / {formatTime(duration)}
