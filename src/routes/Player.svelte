@@ -41,10 +41,15 @@
 	let paused = $state(true);
 	let muted = $state(false);
 	let audioOnly = $state(false);
+	let videoTime = $state(0);
+	let videoDuration = $state(0);
 	let audioTime = $state(0);
+	let audioDuration = $state(0);
 	let audioElement = $state<HTMLAudioElement>();
 	let audioPlayPending = $state(false);
 	let posterFailed = $state(false);
+	const currentTime = $derived(audioOnly ? audioTime : videoTime);
+	const duration = $derived(audioOnly ? audioDuration : videoDuration);
 	const videoId = $derived(
 		source.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1] ??
 			(/^[\w-]{11}$/.test(source) ? source : '')
@@ -53,6 +58,14 @@
 		videoId ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg` : ''
 	);
 	const posterUrl = $derived(poster && !posterFailed ? poster : fallbackPosterUrl);
+
+	function formatTime(time: number) {
+		const totalSeconds = Number.isFinite(time) ? Math.floor(Math.max(0, time)) : 0;
+		const seconds = String(totalSeconds % 60).padStart(2, '0');
+		const minutes = Math.floor(totalSeconds / 60) % 60;
+		const hours = Math.floor(totalSeconds / 3600);
+		return `${hours}:${String(minutes).padStart(2, '0')}:${seconds}`;
+	}
 
 	async function playAudio() {
 		if (!audioElement || audioPlayPending) return;
@@ -113,6 +126,8 @@
 			engine.setOption('captions', 'track', {});
 		};
 		const sync = () => {
+			videoTime = player.store.currentTime;
+			videoDuration = player.store.duration;
 			if (!audioOnly) {
 				paused = player.store.paused;
 				muted = player.store.muted;
@@ -122,9 +137,13 @@
 		const unsubscribe = player.store.subscribe(sync);
 		const updateAudio = () => {
 			audioTime = element.currentTime;
+			audioDuration = element.duration;
 			paused = element.paused;
 		};
+		updateAudio();
 		element.addEventListener('timeupdate', updateAudio);
+		element.addEventListener('loadedmetadata', updateAudio);
+		element.addEventListener('durationchange', updateAudio);
 		element.addEventListener('play', updateAudio);
 		element.addEventListener('pause', updateAudio);
 		youtubeAdapter.addEventListener('loadedmetadata', disableCaptions);
@@ -148,6 +167,8 @@
 		return () => {
 			unsubscribe();
 			element.removeEventListener('timeupdate', updateAudio);
+			element.removeEventListener('loadedmetadata', updateAudio);
+			element.removeEventListener('durationchange', updateAudio);
 			element.removeEventListener('play', updateAudio);
 			element.removeEventListener('pause', updateAudio);
 			youtubeAdapter.removeEventListener('loadedmetadata', disableCaptions);
@@ -291,6 +312,12 @@
 								></media-slider-thumb>
 							</media-time-slider>
 						{/if}
+						<span
+							class="shrink-0 font-mono text-xs text-quartiary tabular-nums collapse md:visible"
+							aria-label="Playback time"
+						>
+							{formatTime(currentTime)} / {formatTime(duration)}
+						</span>
 						<media-mute-button
 							class="grid size-9 shrink-0 cursor-pointer place-items-center border-2 border-quartiary bg-tertiary text-lg leading-none text-quartiary"
 							aria-label={muted ? 'Unmute' : 'Mute'}
@@ -405,7 +432,9 @@
 						<h1 class="mb-2 text-lg leading-tight font-bold">{title}</h1>
 					{/if}
 					{#if playlist}
-						<a target="_blank" href={playlist} class="hover:cursor-pointer hover:underline">Link to Playlist</a>
+						<a target="_blank" href={playlist} class="hover:cursor-pointer hover:underline"
+							>Link to Playlist</a
+						>
 					{/if}
 				</div>
 				{#if description}<p>{description}</p>{/if}
