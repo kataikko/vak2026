@@ -405,7 +405,7 @@
 						<h1 class="mb-2 text-lg leading-tight font-bold">{title}</h1>
 					{/if}
 					{#if playlist}
-						<a href={playlist} class="hover:cursor-pointer hover:underline">Link to Playlist</a>
+						<a target="_blank" href={playlist} class="hover:cursor-pointer hover:underline">Link to Playlist</a>
 					{/if}
 				</div>
 				{#if description}<p>{description}</p>{/if}

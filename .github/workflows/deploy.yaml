@@ -7,7 +7,10 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 0 * 12 2"
+      timezone: "Europe/Berlin"
+
     - cron: "0 0 31 12 *"
+      timezone: "Europe/Berlin"
 
 jobs:
   build_site:
